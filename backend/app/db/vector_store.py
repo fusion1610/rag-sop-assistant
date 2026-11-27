@@ -33,7 +33,7 @@ class VectorStore:
 
         return [emb.values for emb in response.embeddings if emb.values is not None]
 
-    def upset_chunks(
+    def upsert_chunks(
             self,
             ids: list[str],
             documents: list[str],
@@ -44,7 +44,10 @@ class VectorStore:
         if not ids:
             return
 
-        embeddings = self.embed_text(documents)
+        if not (len(ids) == len(documents) == len(metadatas)):
+            raise ValueError("ids, documents, and metadatas must have the same length.")
+
+        embeddings = self.embed_texts(documents)
         self.collection.upsert(
             ids=ids,
             embeddings=embeddings,
@@ -96,6 +99,6 @@ class VectorStore:
                 }
             )
 
-            return matches
+        return matches
 
 vector_store = VectorStore()
