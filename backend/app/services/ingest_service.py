@@ -59,7 +59,7 @@ class IngestService:
             if page_text.strip():
                 pages.append(page_text.strip())
 
-        return "/n/n".join(pages)
+        return "\n\n".join(pages)
 
     @staticmethod
     def _extract_section_key(heading_line: str) -> str:
@@ -80,7 +80,7 @@ class IngestService:
         for line in text.splitlines():
             stripped = line.strip()
             if stripped and HEADING_LINE_PATTERN.match(stripped):
-                body = "/n".join(current_lines).strip()
+                body = "\n".join(current_lines).strip()
                 if body:
                     sections.append((current_section, body))
                 current_section = self._extract_section_key(stripped)
@@ -88,7 +88,7 @@ class IngestService:
             else:
                 current_lines.append(line)
 
-        trailing_body = "/n".join(current_lines).strip()
+        trailing_body = "\n".join(current_lines).strip()
         if trailing_body:
             sections.append((current_section, trailing_body))
 
@@ -167,7 +167,7 @@ class IngestService:
                 )
 
         if ids:
-            vector_store.upset_chunks(
+            vector_store.upsert_chunks(
                 ids=ids,
                 documents=documents,
                 metadatas=metadatas
