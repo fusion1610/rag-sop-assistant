@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import ingest, query
+from app.routes import ingest, query, chunks
 from app.config import settings
 
 
@@ -20,6 +20,7 @@ app.add_middleware(
 
 app.include_router(ingest.router)
 app.include_router(query.router)
+app.include_router(chunks.router)
 
 @app.get("/health")
 def health_check() -> dict[str, str]:

@@ -101,4 +101,18 @@ class VectorStore:
 
         return matches
 
+    def get_chunk_by_id(self, chunk_id) -> str | None:
+        """Fetch a single chunk's text by ID, returning None if not found."""
+        result = self.collection.get(ids=[chunk_id], include=["documents"])
+        if not isinstance(result, dict):
+            return None
+
+        ids = result.get("ids") or []
+        documents = result.get("documents") or []
+
+        if not ids or not documents or documents[0] is None:
+            return None
+
+        return str(documents[0])
+
 vector_store = VectorStore()
