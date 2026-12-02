@@ -33,6 +33,6 @@ class Settings:
 
         self.collection_name: str = os.getenv("CHROMA_COLLECTION_NAME", "sop_policies")
         self.embedding_model: str = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
-        self.generation_model: str = os.getenv("GEMINI_GENERATION_MODEL", "gemini-3.8-flash")
+        self.generation_model: str = os.getenv("GEMINI_GENERATION_MODEL", "gemini-3.5-flash-lite")
 
 settings = Settings()
