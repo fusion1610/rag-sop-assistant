@@ -2,7 +2,7 @@ import os
 import requests
 import streamlit as st
 
-API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8000").rstrip("/")
+API_BASE_URL = os.getenv("API_BASE_URL", "[http://127.0.0.1:8000](http://127.0.0.1:8000)").rstrip("/")
 
 st.set_page_config(
     page_title="SOP Knowledge Assistant",
